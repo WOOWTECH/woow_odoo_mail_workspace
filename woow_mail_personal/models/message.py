@@ -1,4 +1,5 @@
 import base64
+import shutil
 from datetime import timezone
 from email import policy
 from email.parser import BytesParser
@@ -7,6 +8,7 @@ from html import escape
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tools import html_sanitize, html2plaintext
+from odoo.tools import config
 from . import protocol
 
 
@@ -37,7 +39,13 @@ class RemoteFolder(models.Model):
         local = Message.search([('folder_id', '=', self.id), ('uidvalidity', '=', validity)])
         # Missing remote messages remain as local evidence, never deleted.
         local.filtered(lambda m: int(m.uid) not in existing and m.present).write({'present': False})
-        new = sorted(uid for uid in existing if uid > int(self.last_uid or 0))[:50]
+        # last_uid is the contiguous historical checkpoint, not the newest
+        # downloaded UID. Reserve half the batch for recent mail so a large
+        # initial import cannot hide today's messages for hours or days.
+        indexed = {int(row.uid) for row in local}
+        checkpoint = int(self.last_uid or 0)
+        pending = sorted(uid for uid in existing - indexed if uid > checkpoint)
+        new = pending if len(pending) <= 50 else list(reversed(pending[-25:])) + pending[:25]
         # Poll flags only for indexed messages. Remote-only historical UIDs
         # have no local state to refresh and must not delay current messages.
         # Newly fetched messages already receive flags through `new` below.
@@ -45,6 +53,7 @@ class RemoteFolder(models.Model):
         start = self.flags_cursor % max(1, len(ordered))
         flag_ids = (ordered[start:] + ordered[:start])[:200]
         meta = protocol.metadata(client, set(new) | set(flag_ids))
+        paused = None
         for uid in new:
             if uid not in meta:
                 break
@@ -57,7 +66,14 @@ class RemoteFolder(models.Model):
                 values.update(subject='Message exceeds 20 MiB; open in your mail provider', body='', body_text='', downloaded=False)
                 raw = None
             else:
-                raw = protocol.raw_message(client, uid)
+                # Preserve a reserve on the actual attachment filesystem.
+                if shutil.disk_usage(config['data_dir']).free < 1024 ** 3 + 3 * size:
+                    paused = 'storage'
+                    break
+                if not self.env['woow.personal.download.budget']._reserve(self.account_id.id, size):
+                    paused = 'budget'
+                    break
+                raw = protocol.raw_message(client, uid, expected_size=size)
                 if raw is None:
                     break
                 values.update(Message._decode(raw))
@@ -67,11 +83,19 @@ class RemoteFolder(models.Model):
                     row._attachments(raw)
             else:
                 row.write(values)
-            self.write({'last_uid': str(uid)})
+            indexed.add(uid)
+        # Never jump over an undownloaded historical UID after fetching recent
+        # mail first. A failed/disappeared FETCH therefore remains retryable.
+        for uid in sorted(uid for uid in existing if uid > checkpoint):
+            if uid not in indexed:
+                break
+            checkpoint = uid
+        self.write({'last_uid': str(checkpoint)})
         for row in local:
             if int(row.uid) in meta:
                 row.write({'is_read': b'\\seen' in meta[int(row.uid)][1], 'present': True})
         self.write({'flags_cursor': start + len(flag_ids)})
+        return paused
 
 
 class PersonalMessage(models.Model):

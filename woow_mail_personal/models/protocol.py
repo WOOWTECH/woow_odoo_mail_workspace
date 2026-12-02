@@ -118,13 +118,14 @@ def metadata(client, ids):
     return result
 
 
-def raw_message(client, uid):
+def raw_message(client, uid, expected_size=None):
     # Bound literal size even if the server lies about RFC822.SIZE.
-    data = ok(client.uid('FETCH', str(uid), f'(UID BODY.PEEK[]<0.{LIMIT + 1}>)'))
+    bound = LIMIT if expected_size is None else min(LIMIT, max(0, int(expected_size)))
+    data = ok(client.uid('FETCH', str(uid), f'(UID BODY.PEEK[]<0.{bound + 1}>)'))
     for row in data:
         if isinstance(row, tuple) and re.search(rb'\bUID ' + str(uid).encode() + rb'\b', row[0]):
-            if len(row[1]) > LIMIT:
-                raise ValueError('Message exceeds size limit')
+            if len(row[1]) > bound:
+                raise ValueError('Message exceeds declared size limit')
             return row[1]
     return None  # Message expunged remotely between SEARCH and FETCH.
 
