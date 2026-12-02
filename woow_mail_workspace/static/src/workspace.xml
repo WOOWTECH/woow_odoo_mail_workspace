@@ -82,6 +82,7 @@
                                                 <button class="wm-message-open" t-on-click="() => this.open(message)">
                                                     <div class="wm-message-meta"><span class="wm-sender" t-esc="message.sender"/><time t-esc="date(message.date)"/></div>
                                                     <div class="wm-message-subject"><span t-esc="message.subject || '未命名草稿'"/><i t-if="message.has_attachments" class="fa fa-paperclip" title="包含附件"/><i t-if="message.has_error" class="fa fa-exclamation-circle text-danger" title="寄送異常"/></div>
+                                                    <span t-if="message.delivery and state.box === 'sent'" class="badge text-bg-light" t-esc="message.delivery.label"/>
                                                     <p class="wm-preview" t-esc="message.preview"/>
                                                     <span t-if="message.record" class="wm-record-label badge text-bg-light" t-esc="message.record"/>
                                                 </button>
@@ -101,6 +102,7 @@
                                     <h2 t-esc="state.detail.subject"/>
                                     <button t-if="state.detail.can_open_record" class="wm-record-link btn btn-link" t-on-click="openRecord"><i class="fa fa-link"/><t t-esc="state.detail.record || '開啟業務紀錄'"/><i class="fa fa-angle-right"/></button>
                                     <div class="wm-envelope"><span class="wm-avatar" t-esc="initials(state.detail.sender)"/><div class="wm-envelope-person"><strong t-esc="state.detail.sender"/><small>收件者：<t t-esc="state.detail.recipients.join('、') || '依原郵件路由'"/></small></div><time t-esc="date(state.detail.date)"/><button class="wm-star" t-att-class="{active: state.detail.starred}" aria-label="切換這封信的星號" t-on-click="() => this.star(state.detail)"><i t-att-class="state.detail.starred ? 'fa fa-star' : 'fa fa-star-o'"/></button></div>
+                                    <div t-if="state.detail.delivery" class="alert alert-secondary"><strong t-esc="state.detail.delivery.label"/> — <span t-esc="state.detail.delivery.hint"/><small t-if="state.detail.delivery.scope === 'self'">（僅你的收件狀態）</small></div>
                                     <div class="alert alert-warning" t-if="state.detail.has_error">這封信有寄送異常，請查看原業務紀錄的寄件狀態。</div>
                                     <iframe class="wm-body" title="郵件本文（外部圖片已封鎖）" sandbox="" referrerpolicy="no-referrer" t-att-srcdoc="emailDocument"/>
                                     <div class="wm-attachments" t-if="state.detail.attachments.length"><h3><i class="fa fa-paperclip"/> <t t-esc="state.detail.attachments.length"/> 個附件</h3><a t-foreach="state.detail.attachments" t-as="file" t-key="file.id" t-att-href="file.url" class="wm-attachment card"><i class="fa fa-file-o"/><span><strong t-esc="file.name"/><small><t t-esc="Math.max(1, Math.round(file.size / 1024))"/> KB</small></span><i class="fa fa-download"/></a></div>

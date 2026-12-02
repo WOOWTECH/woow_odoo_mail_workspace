@@ -1,0 +1,9 @@
+<odoo>
+<record id="woow_personal_account_owner" model="ir.rule"><field name="name">Private personal mail: account</field><field name="model_id" ref="model_woow_personal_account"/><field name="domain_force">[('user_id','=',user.id),('company_id','in',company_ids)]</field></record>
+<record id="woow_personal_remote_folder_owner" model="ir.rule"><field name="name">Private personal mail: remote.folder</field><field name="model_id" ref="model_woow_personal_remote_folder"/><field name="domain_force">[('user_id','=',user.id),('company_id','in',company_ids)]</field></record>
+<record id="woow_personal_message_owner" model="ir.rule"><field name="name">Private personal mail: message</field><field name="model_id" ref="model_woow_personal_message"/><field name="domain_force">[('user_id','=',user.id),('company_id','in',company_ids)]</field></record>
+<record id="woow_personal_outbox_owner" model="ir.rule"><field name="name">Private personal mail: outbox</field><field name="model_id" ref="model_woow_personal_outbox"/><field name="domain_force">[('user_id','=',user.id),('company_id','in',company_ids)]</field></record>
+<record id="wizard_credentials_owner" model="ir.rule"><field name="name">Private personal mail wizard: credentials</field><field name="model_id" ref="model_woow_personal_credentials"/><field name="domain_force">[('create_uid','=',user.id)]</field></record>
+<record id="wizard_folder_wizard_owner" model="ir.rule"><field name="name">Private personal mail wizard: folder_wizard</field><field name="model_id" ref="model_woow_personal_folder_wizard"/><field name="domain_force">[('create_uid','=',user.id)]</field></record>
+<record id="wizard_move_owner" model="ir.rule"><field name="name">Private personal mail wizard: move</field><field name="model_id" ref="model_woow_personal_move"/><field name="domain_force">[('create_uid','=',user.id)]</field></record>
+</odoo>

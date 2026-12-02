@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+woow_personal_provider_user,woow_personal_provider,model_woow_personal_provider,base.group_user,1,0,0,0
+woow_personal_account_user,woow_personal_account,model_woow_personal_account,base.group_user,1,1,1,0
+woow_personal_remote_folder_user,woow_personal_remote_folder,model_woow_personal_remote_folder,base.group_user,1,0,0,0
+woow_personal_message_user,woow_personal_message,model_woow_personal_message,base.group_user,1,0,0,0
+woow_personal_outbox_user,woow_personal_outbox,model_woow_personal_outbox,base.group_user,1,1,1,1
+woow_personal_credentials_user,woow_personal_credentials,model_woow_personal_credentials,base.group_user,1,1,1,1
+woow_personal_folder_wizard_user,woow_personal_folder_wizard,model_woow_personal_folder_wizard,base.group_user,1,1,1,1
+woow_personal_move_user,woow_personal_move,model_woow_personal_move,base.group_user,1,1,1,1
+provider_admin,provider admin,model_woow_personal_provider,base.group_system,1,1,1,1

@@ -42,3 +42,14 @@ odoo -d <isolated_db> -i woow_mail_workspace --test-enable \
 - 使用與目前正式平台相同 digest 的映像，隔離資料庫再跑 63 項，0 失敗／0 錯誤。
 - TLS/CA 離線 5 項通過；兩個隔離環境各 18 項瀏覽器檢查通過（原生異常清單、同頁表單、確認取消、手機、設定、密碼遮蔽與權限）。
 - 平台 Python logging 對字串 INFO 的映射為 25，原測試因此漏接 Logger.info 的 20 級訊息；已改用 logging.INFO 數值，保留錯誤內容必須遮蔽的全部斷言。
+
+
+## 2026-12-02 寄件狀態與個人信箱（開發分支，未正式部署）
+
+- Odoo 18 隔離資料庫：99 項後端測試，0 失敗、0 錯誤；涵蓋 workspace、durable 與 personal。
+- 實際 imaplib/smtplib 對本機回環 TLS 測試伺服器：13 項通過。驗證收寄、附件、旗標、UID MOVE、Sent APPEND、排程不重送、當機結果不確定、不信任憑證及主機名稱不符拒絕。未對外投遞。
+- Playwright 原生 Odoo GUI：21 項通過，JavaScript 錯誤 0，追蹤像素請求 0；含原生密碼表單實際保存、手機及附件／RPC 隔離。
+- 反向驗證：原 workspace 1.1.0 對新增 5 項狀態測試有 4 個缺欄位錯誤；去掉 UIDVALIDITY 保護後，同一安全斷言失敗。恢復保護後全套通過。
+- 實測修正：停用的 fetchmail 也須阻擋登記個人信箱；中斷 FETCH 不得推進游標；原生唯讀信箱欄位需隨設定精靈送回；密碼輸入僅保存密文，包含 transient 表。
+- 隔離 pod 為 deny-all、無 service token／正式 Secrets／正式 PVC、cron workers=0；只有手動測試的合成寄件工作呼叫本機回環 SMTP。
+- 尚未完成：指定服務商實測、正式部署、OAuth、長期容量／負載驗收。這不是完整商業放行證明。

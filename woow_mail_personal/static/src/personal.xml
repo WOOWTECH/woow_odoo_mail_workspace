@@ -1,0 +1,7 @@
+<templates xml:space="preserve">
+<t t-name="woow_mail_personal.Body"><iframe title="郵件內容" sandbox="" referrerpolicy="no-referrer" style="width:100%;min-height:450px;border:0" t-att-srcdoc="document"/></t>
+<t t-name="woow_mail_personal.Workspace" t-inherit="woow_mail_workspace.Workspace" t-inherit-mode="extension">
+<xpath expr="//div[hasclass('wm-sidebar-footer')]" position="before">
+<nav class="wm-nav nav flex-column mt-3" aria-label="外部個人信箱"><div class="wm-folder-heading">外部個人信箱</div><button class="wm-nav-item nav-link" t-on-click="openPersonalMail" aria-label="個人信箱"><i class="fa fa-inbox"/>個人信箱</button><button class="wm-nav-item nav-link" t-on-click="openPersonalOutbox" aria-label="個人草稿與寄件狀態"><i class="fa fa-paper-plane-o"/>個人草稿與寄件狀態</button><button class="wm-nav-item nav-link" t-on-click="openPersonalAccounts" aria-label="我的信箱連線"><i class="fa fa-cog"/>我的信箱連線</button></nav>
+</xpath></t>
+</templates>

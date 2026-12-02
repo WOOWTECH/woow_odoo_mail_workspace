@@ -42,3 +42,12 @@ Odoo 18 原生後台郵件工作區。將已存在 Odoo 中的業務郵件集中
 ## 授權
 
 LGPL-3.0。詳見 [COPYING.LESSER](COPYING.LESSER) 與其引用的 [COPYING](COPYING)。
+
+
+## 開發版：寄件狀態與個人信箱
+
+`woow_mail_workspace` 18.0.1.2.0 新增依原生通知與佇列證據呈現的寄件狀態。
+選用延伸 [`woow_mail_personal`](woow_mail_personal/README.md) 18.0.1.0.0 提供標準 IMAP/SMTP 個人信箱、附件、搜尋、資料夾與已讀同步，整合於同一個郵件應用。
+
+兩個郵件範圍分開授權；個人信箱不會接管業務 ingest。使用前需部署加密金鑰、管理員核准端點與本人設定獨立信箱。
+此開發版經隔離測試，尚未部署正式站；不包含 OAuth、Gmail 專屬標籤或實際服務商的端到端驗收。
