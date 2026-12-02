@@ -196,14 +196,19 @@ class Account(models.Model):
         absent.write({'present': False})
         self.env['woow.personal.message'].sudo().search([('folder_id', 'in', absent.ids)]).write({'present': False})
         all_folders = Folder.browse(seen).sorted('id')
-        # Bounded round-robin, so large folders do not starve later folders.
-        start = self.folder_cursor % max(1, len(all_folders))
-        selected = (all_folders[start:] + all_folders[:start])[:4]
+        # Always check INBOX: Dovecot commonly lists it after five default
+        # folders. Rotating all folders delayed incoming mail by another cycle.
+        # Keep the same four-folder bound and rotate the remaining folders fairly.
+        inbox = all_folders.filtered(lambda f: f.role == 'inbox')[:1]
+        rotating = all_folders - inbox
+        start = self.folder_cursor % max(1, len(rotating))
+        others = (rotating[start:] + rotating[:start])[:4 - len(inbox)]
+        selected = inbox + others
         for folder in selected:
             folder._sync(client)
         sent = all_folders.filtered(lambda f: f.role == 'sent')[:1]
         vals = {'last_sync': fields.Datetime.now(), 'sync_status': 'Synchronized batch; remaining mail continues on subsequent runs.',
-                'folder_cursor': start + len(selected)}
+                'folder_cursor': start + len(others)}
         if not self.sent_folder_id and sent:
             vals['sent_folder_id'] = sent.id
         super(Account, self).write(vals)

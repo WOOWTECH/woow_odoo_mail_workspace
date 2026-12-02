@@ -53,3 +53,23 @@ odoo -d <isolated_db> -i woow_mail_workspace --test-enable \
 - 實測修正：停用的 fetchmail 也須阻擋登記個人信箱；中斷 FETCH 不得推進游標；原生唯讀信箱欄位需隨設定精靈送回；密碼輸入僅保存密文，包含 transient 表。
 - 隔離 pod 為 deny-all、無 service token／正式 Secrets／正式 PVC、cron workers=0；只有手動測試的合成寄件工作呼叫本機回環 SMTP。
 - 尚未完成：指定服務商實測、正式部署、OAuth、長期容量／負載驗收。這不是完整商業放行證明。
+
+## Personal mailbox live-service acceptance (2026-12-02)
+
+Dedicated QA connected to actual mailcow over verified IMAP TLS and SMTP STARTTLS.
+Native password setup, real delivery to the QA mailbox, attachment hashes, unread
+preservation, read/unread synchronization, folder creation and UID MOVE, Sent
+uniqueness, and unrelated-administrator access denials were exercised.
+These are actual server checks, not claims of external Internet inbox placement.
+
+Two issues found with Dovecot were fixed:
+- INBOX now participates in every bounded batch; the remaining folders rotate
+  fairly. The real six-folder ordering previously delayed INBOX by another cycle.
+- UID MOVE checks authenticated CAPABILITY, because imaplib's cached pre-login
+  capabilities omit MOVE on Dovecot.
+
+The final backend suite passes 101 tests with zero failures/errors. Each added
+regression fails against its previous implementation. No customer deployment,
+OAuth acceptance, external-provider round trip, or commercial capacity signoff
+is implied by these results. Raw operational evidence and credentials are kept
+outside this public repository.

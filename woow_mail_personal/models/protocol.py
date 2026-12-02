@@ -145,6 +145,9 @@ def store_seen(client, uid, seen):
 
 
 def move(client, uid, destination):
-    if b'MOVE' not in [x.upper() if isinstance(x, bytes) else x.upper().encode() for x in client.capabilities]:
+    # imaplib's cached greeting predates authentication. Dovecot advertises
+    # MOVE only after LOGIN; query the current authenticated connection.
+    capabilities = b' '.join(ok(client.capability()) or []).upper().split()
+    if b'MOVE' not in capabilities:
         raise ValueError('Server must support UID MOVE')
     ok(client.uid('MOVE', str(uid), quoted(destination)))

@@ -56,6 +56,8 @@ class IMAP:
         if self.append_fail:
             raise OSError('sensitive server response')
         return 'OK', [b'']
+    def capability(self):
+        return 'OK', [b' '.join(self.capabilities)]
     def noop(self):
         return 'OK', [b'']
 
@@ -126,6 +128,32 @@ class TestPersonal(TransactionCase):
         with patch('smtplib.SMTP', return_value=smtp):
             draft._deliver()
         return draft, smtp
+
+    def test_move_queries_authenticated_capabilities(self):
+        # imaplib caches the pre-login greeting. Real Dovecot advertises MOVE
+        # only after LOGIN, so reading client.capabilities alone rejects it.
+        self.imap.capabilities = (b'IMAP4REV1',)
+        with patch.object(self.imap, 'capability', return_value=('OK', [b'IMAP4rev1 UIDPLUS MOVE'])) as query:
+            protocol.move(self.imap, 1, 'Sent')
+        query.assert_called_once()
+        self.assertNotIn(1, self.imap.mail)
+
+    def test_inbox_each_batch_with_other_folders_fair(self):
+        # Real Dovecot LIST order measured during mailcow acceptance: INBOX last.
+        names = ['Trash', 'Archive', 'Sent', 'Drafts', 'Junk', 'INBOX']
+        listing = [b'(\\HasNoChildren) "/" "' + name.encode() + b'"' for name in names]
+        visited = set()
+        with patch.object(self.imap, 'list', return_value=('OK', listing)):
+            for unused in range(4):
+                self.imap.calls.clear()
+                self.sync()
+                selected = [call[1] for call in self.imap.calls if call[0] == 'select']
+                self.assertEqual(selected.count('"INBOX"'), 1,
+                                 'Inbox must be checked every scheduled batch')
+                self.assertLessEqual(len(selected), 4)
+                visited.update(selected)
+        self.assertEqual(visited, {'"' + name + '"' for name in names},
+                         'Prioritizing INBOX must not starve other folders')
 
     def test_owner_only_even_odoo_admin(self):
         messages = self.sync()
