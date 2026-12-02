@@ -204,11 +204,14 @@ class Account(models.Model):
         start = self.folder_cursor % max(1, len(rotating))
         others = (rotating[start:] + rotating[:start])[:4 - len(inbox)]
         selected = inbox + others
-        for folder in selected:
-            folder._sync(client)
+        pauses = {folder._sync(client) for folder in selected}
         sent = all_folders.filtered(lambda f: f.role == 'sent')[:1]
         vals = {'last_sync': fields.Datetime.now(), 'sync_status': 'Synchronized batch; remaining mail continues on subsequent runs.',
                 'folder_cursor': start + len(others)}
+        if 'storage' in pauses:
+            vals['sync_status'] = 'Downloads paused: attachment storage reserve below 1 GiB. Existing mail flags still synchronize; free capacity to resume.'
+        elif 'budget' in pauses:
+            vals['sync_status'] = 'Downloads paused: rolling 24-hour budget of 1 GiB reached. Existing mail flags still synchronize; downloads resume automatically as reservations expire.'
         if not self.sent_folder_id and sent:
             vals['sent_folder_id'] = sent.id
         super(Account, self).write(vals)

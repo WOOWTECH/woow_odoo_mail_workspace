@@ -9,6 +9,7 @@ from odoo import Command
 from odoo.tests import TransactionCase, tagged, new_test_user
 from odoo.exceptions import AccessError, ValidationError
 from ..models import protocol
+from ..models import download_budget
 
 RAW = b'Subject: Private hello\r\nFrom: sender@example.invalid\r\nTo: alice@example.invalid\r\nMessage-ID: <fixture@example.invalid>\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nPrivate body'
 
@@ -102,6 +103,9 @@ class TestPersonal(TransactionCase):
         wizard = self.env['woow.personal.credentials'].with_user(self.alice).create({'account_id': self.account.id, 'imap_password': 'synthetic-secret', 'smtp_password': 'synthetic-secret'})
         wizard.action_save()
         self.account.write({'enabled': True})
+        self.budget_patch = patch.object(type(self.env['woow.personal.download.budget']), '_reserve', return_value=True)
+        self.budget_patch.start()
+        self.addCleanup(self.budget_patch.stop)
 
     @contextmanager
     def connection(self):
@@ -199,6 +203,104 @@ class TestPersonal(TransactionCase):
         self.assertFalse(self.imap.read)
         self.assertFalse(any(c[0] == 'STORE' for c in self.imap.calls))
         self.assertTrue(all(c[2] for c in self.imap.calls if c[0] == 'select'))
+
+    def test_recent_mail_does_not_wait_for_history_and_history_completes(self):
+        self.imap.mail = {uid: RAW for uid in range(1, 122)}
+        rows = self.sync()
+        inbox = self.account.folder_ids.filtered(lambda f: f.role == 'inbox')
+        ids = {int(m.uid) for m in rows if m.folder_id == inbox}
+        self.assertEqual(ids, set(range(1, 26)) | set(range(97, 122)))
+        self.assertEqual(inbox.last_uid, '25')
+        self.imap.mail[122] = RAW
+        rows = self.sync()
+        self.assertTrue(rows.filtered(lambda m: m.folder_id == inbox and m.uid == '122'))
+        self.assertLess(int(inbox.last_uid), 122)
+        for unused in range(3):
+            rows = self.sync()
+        self.assertEqual({int(m.uid) for m in rows if m.folder_id == inbox}, set(range(1, 123)))
+        self.assertEqual(inbox.last_uid, '122')
+        self.assertFalse(self.imap.read)
+
+    def test_recent_fetch_gap_does_not_skip_history_or_duplicate_messages(self):
+        self.imap.mail = {uid: RAW for uid in range(1, 102)}
+        original = protocol.raw_message
+        def missing(client, uid, **kwargs):
+            return None if uid == 100 else original(client, uid, **kwargs)
+        with patch.object(protocol, 'raw_message', missing):
+            rows = self.sync()
+        inbox = self.account.folder_ids.filtered(lambda f: f.role == 'inbox')
+        recent = rows.filtered(lambda m: m.folder_id == inbox and m.uid == '101')
+        self.assertEqual(len(recent), 1)
+        self.assertEqual(inbox.last_uid, '0')
+        for unused in range(4):
+            rows = self.sync()
+        self.assertEqual(inbox.last_uid, '101')
+        self.assertEqual(len(rows.filtered(lambda m: m.folder_id == inbox)), 101)
+        self.assertEqual(rows.filtered(lambda m: m.folder_id == inbox and m.uid == '101').id, recent.id)
+
+    def test_existing_import_floor_is_preserved_with_recent_priority(self):
+        self.sync()
+        inbox = self.account.folder_ids.filtered(lambda f: f.role == 'inbox')
+        inbox.sudo().write({'last_uid': '1000'})
+        self.imap.mail = {uid: RAW for uid in range(1, 1102)}
+        rows = self.sync().filtered(lambda m: m.folder_id == inbox)
+        self.assertTrue(rows.filtered(lambda m: m.uid == '1101'))
+        self.assertFalse(rows.filtered(lambda m: 2 < int(m.uid) <= 1000))
+        self.assertEqual(inbox.last_uid, '1025')
+
+    def test_budget_pause_retains_progress_and_still_refreshes_flags(self):
+        rows = self.sync()
+        self.imap.mail[3] = RAW
+        self.imap.read.add(1)
+        self.imap.calls.clear()
+        with patch.object(type(self.env['woow.personal.download.budget']), '_reserve', return_value=False):
+            with self.connection():
+                self.account.action_sync()
+        self.assertIn('24-hour budget', self.account.sync_status)
+        self.assertTrue(all(rows.filtered(lambda m: m.uid == '1').mapped('is_read')))
+        self.assertFalse(any('BODY.PEEK' in str(c) for c in self.imap.calls))
+        self.assertEqual(len(self.sync()), 6)
+
+    def test_storage_pause_prevents_fetch_without_spending_budget(self):
+        from collections import namedtuple
+        usage = namedtuple('usage', 'total used free')(1024 ** 3, 1024 ** 3, 0)
+        with patch('shutil.disk_usage', return_value=usage), self.connection():
+            self.account.action_sync()
+        self.assertIn('storage reserve', self.account.sync_status)
+        self.assertFalse(any('BODY.PEEK' in str(c) for c in self.imap.calls))
+        self.assertEqual(len(self.sync()), 4)
+
+    def test_budget_ledger_survives_caller_rollback_and_expires(self):
+        # Separate committed test ledger, no real account/network. Clean only
+        # these synthetic rows; committed reservations intentionally outlive an
+        # Odoo savepoint rollback in normal operation.
+        self.budget_patch.stop()
+        budget = self.env['woow.personal.download.budget']
+        account_ref = -self.account.id
+        try:
+            class Abort(Exception):
+                pass
+            with self.assertRaises(Abort), self.cr.savepoint():
+                self.assertTrue(budget._reserve(account_ref, download_budget.LIMIT_BYTES - download_budget.OVERHEAD_BYTES))
+                raise Abort()
+            self.assertEqual(budget._used(account_ref), download_budget.LIMIT_BYTES)
+            self.assertFalse(budget._reserve(account_ref, 1))
+            for user in (self.alice, self.admin):
+                with self.assertRaises(AccessError):
+                    budget.with_user(user).search_count([])
+            with self.env.registry.cursor() as cr:
+                cr.execute("UPDATE woow_personal_download_budget SET reserved_at=timezone('UTC',now())-interval '25 hours' WHERE account_ref=%s", [account_ref])
+                cr.commit()
+            self.assertTrue(budget._reserve(account_ref, 1))
+            self.assertEqual(budget._used(account_ref), 1 + download_budget.OVERHEAD_BYTES)
+        finally:
+            with self.env.registry.cursor() as cr:
+                cr.execute('DELETE FROM woow_personal_download_budget WHERE account_ref=%s', [account_ref])
+                cr.commit()
+
+    def test_declared_message_size_is_enforced_before_decode(self):
+        with self.assertRaises(ValueError):
+            protocol.raw_message(self.imap, 1, expected_size=1)
 
     def test_external_read_and_local_unread_roundtrip(self):
         first = self.sync()
@@ -335,8 +437,8 @@ class TestPersonal(TransactionCase):
 
     def test_fetch_gap_does_not_skip_unimported_message(self):
         original = protocol.raw_message
-        def interrupted(client, uid):
-            return None if uid == 1 else original(client, uid)
+        def interrupted(client, uid, **kwargs):
+            return None if uid == 1 else original(client, uid, **kwargs)
         with patch.object(protocol, 'raw_message', interrupted):
             self.assertFalse(self.sync())
         rows = self.sync()
