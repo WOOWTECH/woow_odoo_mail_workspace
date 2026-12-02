@@ -73,3 +73,27 @@ regression fails against its previous implementation. No customer deployment,
 OAuth acceptance, external-provider round trip, or commercial capacity signoff
 is implied by these results. Raw operational evidence and credentials are kept
 outside this public repository.
+
+## Google Workspace live acceptance (2026-12-02)
+
+A user-authorized existing mailbox was bound to dedicated QA through the native
+masked credential wizard, using an application password and verified IMAP TLS
+993 / SMTP STARTTLS 587. No Cloudflare routing or customer deployment changed.
+Two actual self-addressed messages (including a native reply) traversed Google
+SMTP and IMAP. Independent IMAP and Gmail web search confirmed the messages;
+attachments, thread headers, a single provider-owned Sent copy, read/unread
+round trips, native search, label creation, UID MOVE, and unrelated-admin denials
+passed. The GUI/protocol checks total 31; browser JavaScript errors were zero.
+
+The real large mailbox exposed a flag-polling delay: remote historical UIDs with
+no indexed local message unnecessarily occupied the rotation. Polling now
+rotates through locally indexed, still-present UIDs; new messages retain their
+normal metadata fetch. The regression failed against the old implementation,
+and all 102 backend tests pass after the fix.
+
+QA-only initial UID watermarks skipped historical import; that is test setup,
+not a new user-facing synchronization-date feature. Background synchronization
+was paused after acceptance. One transient sync failure recovered on the next
+normal scheduled run; the send jobs were never retried. This does not establish
+a delivery SLA, a cross-provider round trip, OAuth support, or commercial
+capacity signoff. Raw mailbox data and credentials are excluded from this repo.

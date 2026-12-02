@@ -50,4 +50,4 @@ LGPL-3.0。詳見 [COPYING.LESSER](COPYING.LESSER) 與其引用的 [COPYING](COP
 選用延伸 [`woow_mail_personal`](woow_mail_personal/README.md) 18.0.1.0.0 提供標準 IMAP/SMTP 個人信箱、附件、搜尋、資料夾與已讀同步，整合於同一個郵件應用。
 
 兩個郵件範圍分開授權；個人信箱不會接管業務 ingest。使用前需部署加密金鑰、管理員核准端點與本人設定獨立信箱。
-此開發版已在專用 QA 連接真實 mailcow 驗證原生設定、寄件、同步、附件、已讀與移動及本人權限，尚未部署客戶正式站。外部網際網路寄收驗收仍待路由與外部帳號；不包含 OAuth 或 Gmail 專屬標籤。
+此開發版已在專用 QA 連接真實 mailcow 與 Google Workspace 驗證原生設定、寄件、同步、附件、已讀與移動及本人權限。Google 驗收使用使用者授權的應用程式密碼，完成同帳號自寄與原生回覆，無須修改 Cloudflare。尚未部署客戶正式站；不包含 OAuth、完整 Gmail 標籤語意或長期容量驗收。

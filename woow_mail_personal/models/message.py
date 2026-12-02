@@ -38,8 +38,10 @@ class RemoteFolder(models.Model):
         # Missing remote messages remain as local evidence, never deleted.
         local.filtered(lambda m: int(m.uid) not in existing and m.present).write({'present': False})
         new = sorted(uid for uid in existing if uid > int(self.last_uid or 0))[:50]
-        # Rotate through old flags too, not just newly arrived messages.
-        ordered = sorted(existing)
+        # Poll flags only for indexed messages. Remote-only historical UIDs
+        # have no local state to refresh and must not delay current messages.
+        # Newly fetched messages already receive flags through `new` below.
+        ordered = sorted({int(row.uid) for row in local} & existing)
         start = self.flags_cursor % max(1, len(ordered))
         flag_ids = (ordered[start:] + ordered[:start])[:200]
         meta = protocol.metadata(client, set(new) | set(flag_ids))

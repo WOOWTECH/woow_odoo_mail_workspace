@@ -211,6 +211,22 @@ class TestPersonal(TransactionCase):
         with self.connection(): row.action_read()
         self.assertIn(1, self.imap.read)
 
+    def test_flags_poll_indexed_messages_without_historical_starvation(self):
+        # A QA/import watermark can omit old bodies in a large real mailbox.
+        # Flags for the few indexed messages must not wait behind remote-only UIDs.
+        self.imap.mail = {1: RAW, 1001: RAW}
+        rows = self.sync()
+        self.imap.mail.update({i: RAW for i in range(2, 1001)})
+        self.imap.read.add(1001)
+        self.imap.calls.clear()
+        self.sync()
+        self.assertTrue(all(rows.filtered(lambda m: m.uid == '1001').mapped('is_read')))
+        polled = set()
+        for call in self.imap.calls:
+            if call[0] == 'FETCH' and 'BODY.PEEK' not in call[2]:
+                polled.update(int(uid) for uid in call[1].split(','))
+        self.assertEqual(polled, {1, 1001})
+
     def test_uidvalidity_reset_preserves_old_copy(self):
         old = self.sync()
         self.imap.validity = b'12'
