@@ -8,7 +8,7 @@ Odoo 18 原生後台郵件工作區。將已存在 Odoo 中的業務郵件集中
 - 原生表單撰寫、儲存草稿、回覆、轉寄及附件。
 - 信件 HTML 使用隔離 iframe 與 CSP；附件下載驗證郵件與附件權限。
 
-**這是 Odoo 既有郵件的操作介面，尚未提供完整個人 IMAP/Gmail 信箱綁定或雙向同步。**
+**核心工作區呈現 Odoo 業務郵件；獨立 IMAP/SMTP 信箱由下方選用的 `woow_mail_personal` 延伸套件提供。**
 寄件紀錄不等於收件者已收到；實際寄送時間取決於 Odoo 的郵件排程。
 
 ## 郵件管理與連線設定
@@ -42,3 +42,12 @@ Odoo 18 原生後台郵件工作區。將已存在 Odoo 中的業務郵件集中
 ## 授權
 
 LGPL-3.0。詳見 [COPYING.LESSER](COPYING.LESSER) 與其引用的 [COPYING](COPYING)。
+
+
+## 開發版：寄件狀態與個人信箱
+
+`woow_mail_workspace` 18.0.1.2.0 新增依原生通知與佇列證據呈現的寄件狀態。
+選用延伸 [`woow_mail_personal`](woow_mail_personal/README.md) 18.0.1.0.0 提供標準 IMAP/SMTP 個人信箱、附件、搜尋、資料夾與已讀同步，整合於同一個郵件應用。
+
+兩個郵件範圍分開授權；個人信箱不會接管業務 ingest。使用前需部署加密金鑰、管理員核准端點與本人設定獨立信箱。
+此開發版已在專用 QA 連接真實 mailcow 與 Google Workspace 驗證原生設定、寄件、同步、附件、已讀與移動及本人權限。Google 驗收使用使用者授權的應用程式密碼，完成同帳號自寄與原生回覆，無須修改 Cloudflare。尚未部署客戶正式站；不包含 OAuth、完整 Gmail 標籤語意或長期容量驗收。

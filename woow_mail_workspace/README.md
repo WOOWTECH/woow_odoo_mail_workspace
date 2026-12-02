@@ -97,3 +97,11 @@ odoo -d <isolated_db> -i woow_mail_workspace --test-enable \
 - [Gmail filters help](https://support.google.com/mail/answer/6579?hl=en)：搜尋與整理的互動參考。
 
 未取得、嵌入或改寫上述商業套件的私有程式碼；未使用 Gmail 圖片、商標或第三方設計素材。
+
+## 寄件狀態（18.0.1.2.0，開發驗證版）
+
+寄件清單與閱讀區新增原生佇列／通知證據的狀態：等待寄送、寄送中、已交給寄信伺服器、寄送失敗、已退信、已取消、部分狀態不同。舊信沒有證據時顯示「狀態無法確認」。成功的 mail.mail 即使被原生 auto_delete 清除，仍會查 retained mail.notification；通知也不存在時不推論成功。
+
+只有作者或有權限讀取該信的設定管理員查看整體結果；一般收件者只能看自己的 email 通知結果。API 不傳原始 SMTP 錯誤、其他收件者地址或憑證。這是唯讀狀態投影，不更改寄件排程或重寄郵件。
+
+選用延伸 `woow_mail_personal` 提供獨立個人 IMAP/SMTP 信箱；不改變本模組既有業務郵件與個人整理狀態的語意。

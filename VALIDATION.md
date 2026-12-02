@@ -42,3 +42,58 @@ odoo -d <isolated_db> -i woow_mail_workspace --test-enable \
 - 使用與目前正式平台相同 digest 的映像，隔離資料庫再跑 63 項，0 失敗／0 錯誤。
 - TLS/CA 離線 5 項通過；兩個隔離環境各 18 項瀏覽器檢查通過（原生異常清單、同頁表單、確認取消、手機、設定、密碼遮蔽與權限）。
 - 平台 Python logging 對字串 INFO 的映射為 25，原測試因此漏接 Logger.info 的 20 級訊息；已改用 logging.INFO 數值，保留錯誤內容必須遮蔽的全部斷言。
+
+
+## 2026-12-02 寄件狀態與個人信箱（開發分支，未正式部署）
+
+- Odoo 18 隔離資料庫：99 項後端測試，0 失敗、0 錯誤；涵蓋 workspace、durable 與 personal。
+- 實際 imaplib/smtplib 對本機回環 TLS 測試伺服器：13 項通過。驗證收寄、附件、旗標、UID MOVE、Sent APPEND、排程不重送、當機結果不確定、不信任憑證及主機名稱不符拒絕。未對外投遞。
+- Playwright 原生 Odoo GUI：21 項通過，JavaScript 錯誤 0，追蹤像素請求 0；含原生密碼表單實際保存、手機及附件／RPC 隔離。
+- 反向驗證：原 workspace 1.1.0 對新增 5 項狀態測試有 4 個缺欄位錯誤；去掉 UIDVALIDITY 保護後，同一安全斷言失敗。恢復保護後全套通過。
+- 實測修正：停用的 fetchmail 也須阻擋登記個人信箱；中斷 FETCH 不得推進游標；原生唯讀信箱欄位需隨設定精靈送回；密碼輸入僅保存密文，包含 transient 表。
+- 隔離 pod 為 deny-all、無 service token／正式 Secrets／正式 PVC、cron workers=0；只有手動測試的合成寄件工作呼叫本機回環 SMTP。
+- 尚未完成：指定服務商實測、正式部署、OAuth、長期容量／負載驗收。這不是完整商業放行證明。
+
+## Personal mailbox live-service acceptance (2026-12-02)
+
+Dedicated QA connected to actual mailcow over verified IMAP TLS and SMTP STARTTLS.
+Native password setup, real delivery to the QA mailbox, attachment hashes, unread
+preservation, read/unread synchronization, folder creation and UID MOVE, Sent
+uniqueness, and unrelated-administrator access denials were exercised.
+These are actual server checks, not claims of external Internet inbox placement.
+
+Two issues found with Dovecot were fixed:
+- INBOX now participates in every bounded batch; the remaining folders rotate
+  fairly. The real six-folder ordering previously delayed INBOX by another cycle.
+- UID MOVE checks authenticated CAPABILITY, because imaplib's cached pre-login
+  capabilities omit MOVE on Dovecot.
+
+The final backend suite passes 101 tests with zero failures/errors. Each added
+regression fails against its previous implementation. No customer deployment,
+OAuth acceptance, external-provider round trip, or commercial capacity signoff
+is implied by these results. Raw operational evidence and credentials are kept
+outside this public repository.
+
+## Google Workspace live acceptance (2026-12-02)
+
+A user-authorized existing mailbox was bound to dedicated QA through the native
+masked credential wizard, using an application password and verified IMAP TLS
+993 / SMTP STARTTLS 587. No Cloudflare routing or customer deployment changed.
+Two actual self-addressed messages (including a native reply) traversed Google
+SMTP and IMAP. Independent IMAP and Gmail web search confirmed the messages;
+attachments, thread headers, a single provider-owned Sent copy, read/unread
+round trips, native search, label creation, UID MOVE, and unrelated-admin denials
+passed. The GUI/protocol checks total 31; browser JavaScript errors were zero.
+
+The real large mailbox exposed a flag-polling delay: remote historical UIDs with
+no indexed local message unnecessarily occupied the rotation. Polling now
+rotates through locally indexed, still-present UIDs; new messages retain their
+normal metadata fetch. The regression failed against the old implementation,
+and all 102 backend tests pass after the fix.
+
+QA-only initial UID watermarks skipped historical import; that is test setup,
+not a new user-facing synchronization-date feature. Background synchronization
+was paused after acceptance. One transient sync failure recovered on the next
+normal scheduled run; the send jobs were never retried. This does not establish
+a delivery SLA, a cross-provider round trip, OAuth support, or commercial
+capacity signoff. Raw mailbox data and credentials are excluded from this repo.
