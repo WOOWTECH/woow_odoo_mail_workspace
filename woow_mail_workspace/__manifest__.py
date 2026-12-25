@@ -1,10 +1,7 @@
 {
     "name": "WooW Mail Workspace",
     "summary": "A clean, personal workspace for existing Odoo business email",
-    "description": "Brings the business email already stored in Odoo together in one mail workspace: inbox, sent mail, "
-                   "drafts, personal folders and search, with Odoo's own access rights, composer and mail servers. "
-                   "Administrators can also review incoming mail failures and open the mail server settings.",
-    "version": "18.0.1.2.1",
+    "version": "18.0.1.2.0",
     "category": "Productivity/Discuss",
     "author": "WooW Tech",
     "license": "LGPL-3",

@@ -25,14 +25,7 @@ class TestDelivery(TransactionCase):
         self.notification('sent')
         self.assertFalse(self.env['mail.mail'].search([('mail_message_id', '=', self.message.id)]))
         self.assertEqual(self.service.get_message(self.message.id)['delivery']['code'], 'sent')
-        self.env['res.lang']._activate_lang('zh_TW')
-        for lang, label, hint in (
-            ('en_US', 'Handed to the mail server', 'does not mean the message reached the inbox'),
-            ('zh_TW', '已交給寄信伺服器', '不代表已進入收件匣'),
-        ):
-            delivery = self.service.with_context(lang=lang).get_message(self.message.id)['delivery']
-            self.assertEqual(delivery['label'], label)
-            self.assertIn(hint, delivery['hint'])
+        self.assertEqual(self.service.get_message(self.message.id)['delivery']['label'], '已交給寄信伺服器')
 
     def test_pending_failed_bounce_and_cancel(self):
         n = self.notification('ready')

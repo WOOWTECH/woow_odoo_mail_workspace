@@ -1,8 +1,6 @@
 /** @odoo-module **/
 import { Component, onWillStart, onWillUnmount, useState } from "@odoo/owl";
-import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 import { View } from "@web/views/view";
 import { FormViewDialog } from "@web/views/view_dialogs/form_view_dialog";
@@ -26,17 +24,14 @@ export class MailWorkspace extends Component {
         this.listVersion = 0;
         this.detailVersion = 0;
         this.alive = true;
-        // Web client translations share one dictionary across modules, so labels
-        // that Odoo already translates differently (Inbox, Starred, Sent, Subject,
-        // Refresh) use a more specific English term here.
         this.boxes = [
-            { id: "inbox", label: _t("Inbox mail"), icon: "inbox" },
-            { id: "starred", label: _t("Starred mail"), icon: "star-o" },
-            { id: "sent", label: _t("Sent mail"), icon: "paper-plane-o" },
-            { id: "drafts", label: _t("Mail drafts"), icon: "file-text-o" },
-            { id: "archive", label: _t("Archived mail"), icon: "archive" },
-            { id: "all", label: _t("All mail"), icon: "envelope-o" },
-            { id: "trash", label: _t("Trash"), icon: "trash-o" },
+            { id: "inbox", label: "收件匣", icon: "inbox" },
+            { id: "starred", label: "已加星號", icon: "star-o" },
+            { id: "sent", label: "寄件紀錄", icon: "paper-plane-o" },
+            { id: "drafts", label: "草稿", icon: "file-text-o" },
+            { id: "archive", label: "封存", icon: "archive" },
+            { id: "all", label: "全部郵件", icon: "envelope-o" },
+            { id: "trash", label: "垃圾桶", icon: "trash-o" },
         ];
         onWillStart(async () => {
             try { await this.bootstrap(); await this.load(); }
@@ -49,7 +44,7 @@ export class MailWorkspace extends Component {
         return this.orm.call("woow.mail.workspace", method, args, kwargs);
     }
     fail(error) {
-        this.notification.add(error?.data?.message || error?.message || _t("The operation failed. Please try again."), { type: "danger" });
+        this.notification.add(error?.data?.message || error?.message || "操作失敗，請重試。", { type: "danger" });
     }
     async bootstrap() {
         const data = await this.rpc("bootstrap");
@@ -69,7 +64,7 @@ export class MailWorkspace extends Component {
                 const drafts = await this.orm.searchRead("woow.mail.draft", domain,
                     ["subject", "write_date", "partner_ids"], { offset: this.state.offset, limit: 41 });
                 data = { messages: drafts.slice(0, 40).map(d => ({ ...d, date: d.write_date,
-                    sender: _t("Unsent draft"), preview: _t("Click to continue writing"), is_read: true })), has_more: drafts.length > 40 };
+                    sender: "草稿", preview: "點選繼續撰寫", is_read: true })), has_more: drafts.length > 40 };
             } else {
                 data = await this.rpc("list_messages", [], { scope: this.state.scope, box: this.state.box,
                     search: this.state.search, offset: this.state.offset, unread: this.state.unread,
@@ -89,7 +84,7 @@ export class MailWorkspace extends Component {
         }
     }
     get scopeLabel() {
-        return { personal: _t("My mail"), accessible: _t("Accessible mail"), database: _t("Database mail") }[this.state.scope];
+        return { personal: "我的郵件", accessible: "可存取的郵件", database: "資料庫郵件" }[this.state.scope];
     }
     get title() {
         return this.state.box === "folder" ? this.state.folders.find(f => f.id === this.state.folderId)?.name
@@ -98,21 +93,6 @@ export class MailWorkspace extends Component {
     get selectedAll() {
         return this.state.messages.length > 0 && this.state.messages.every(m => this.state.selected.includes(m.id));
     }
-    get selectionLabel() { return _t("Messages selected: %s", this.state.selected.length); }
-    get archiveLabel() { return this.state.detail.archived ? _t("Remove from archive") : _t("Archive"); }
-    get trashLabel() { return this.state.detail.trashed ? _t("Restore") : _t("Move to trash"); }
-    get attachmentsLabel() { return _t("Attachments: %s", this.state.detail.attachments.length); }
-    get recipientsLabel() {
-        // The separator is part of the translated term (zh_TW uses an ideographic comma).
-        const { recipients } = this.state.detail;
-        const list = recipients.length ? recipients.reduce((previous, recipient) =>
-            _t("%(recipients)s, %(recipient)s", { recipients: previous, recipient })) : "";
-        // Kept apart: the term extractor does not see a _t() nested in another call.
-        const fallback = _t("According to the original mail routing");
-        return _t("Recipients: %s", list || fallback);
-    }
-    selectLabel(message) { return _t("Select %s", message.subject); }
-    starLabel(message) { return message.starred ? _t("Remove star") : _t("Add star"); }
     clearDetail() { this.detailVersion++; this.state.detail = null; this.state.opening = false; }
     async openFailures() {
         if (!this.state.admin) return;
@@ -134,7 +114,7 @@ export class MailWorkspace extends Component {
     }
     openFailure(id) {
         this.dialog.add(FormViewDialog, { resModel: "mail.fetch.failure", resId: id,
-            viewId: this.state.management.form, title: _t("Incoming Mail Failures"), preventCreate: true },
+            viewId: this.state.management.form, title: "收信異常", preventCreate: true },
             { onClose: () => { if (this.alive) this.state.managementVersion++; } });
     }
     openMailSettings() {
@@ -204,15 +184,15 @@ export class MailWorkspace extends Component {
         finally { this.state.busy = false; }
     }
     openDraft(id) {
-        this.dialog.add(FormViewDialog, { resModel: "woow.mail.draft", resId: id, title: _t("Compose email"),
+        this.dialog.add(FormViewDialog, { resModel: "woow.mail.draft", resId: id, title: "撰寫郵件",
             onRecordSaved: () => this.refresh() }, { onClose: () => this.refresh() });
     }
     newFolder() {
-        this.dialog.add(FormViewDialog, { resModel: "woow.mail.folder", title: _t("New folder"),
+        this.dialog.add(FormViewDialog, { resModel: "woow.mail.folder", title: "新增資料夾",
             onRecordSaved: () => this.bootstrap() });
     }
     manageFolders() {
-        this.action.doAction({ type: "ir.actions.act_window", name: _t("My folders"),
+        this.action.doAction({ type: "ir.actions.act_window", name: "我的資料夾",
             res_model: "woow.mail.folder", views: [[false, "list"], [false, "form"]], target: "current" });
     }
     async openRecord() {
@@ -222,7 +202,7 @@ export class MailWorkspace extends Component {
     date(value) {
         if (!value) return "";
         const d = new Date(value.replace(" ", "T") + "Z");
-        return Number.isNaN(d.valueOf()) ? value : new Intl.DateTimeFormat(user.lang, {
+        return Number.isNaN(d.valueOf()) ? value : new Intl.DateTimeFormat("zh-TW", {
             month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false,
         }).format(d);
     }

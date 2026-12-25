@@ -74,9 +74,9 @@ class MailFetchFailure(models.Model):
     company_id = fields.Many2one("res.company", readonly=True, help="Reserved for deployments that extend fetchmail.server with company ownership; records remain isolated by database and server_id.")
     protocol = fields.Selection([("imap", "IMAP"), ("pop", "POP3")], required=True, index=True)
     mailbox = fields.Char(default="INBOX", required=True)
-    uid_validity = fields.Char(string="UIDVALIDITY", index=True, default="", help="IMAP UIDVALIDITY. Empty for POP3/no UIDVALIDITY.")
-    remote_uid = fields.Char(string="Remote UID", index=True, help="IMAP UID or POP3 UIDL when available")
-    message_id_header = fields.Char(string="Message-ID", index=True)
+    uid_validity = fields.Char(index=True, default="", help="IMAP UIDVALIDITY. Empty for POP3/no UIDVALIDITY.")
+    remote_uid = fields.Char(index=True, help="IMAP UID or POP3 UIDL when available")
+    message_id_header = fields.Char(index=True)
     fingerprint = fields.Char(required=True, index=True)
     status = fields.Selection([
         ("processing", "Processing"),
@@ -92,8 +92,8 @@ class MailFetchFailure(models.Model):
     last_traceback = fields.Text(readonly=True)
     target_model_recorded = fields.Boolean(readonly=True, help="True when target_model was captured at fetch time (an empty target_model then means alias routing); False on legacy rows.")
     target_model = fields.Char(readonly=True, help="Model the server routed this message to when it was first fetched. Retries use it instead of the server's current target; empty on rows created before this field existed.")
-    res_model = fields.Char(string="Created Record Model", readonly=True)
-    res_id = fields.Integer(string="Created Record ID", readonly=True)
+    res_model = fields.Char(readonly=True)
+    res_id = fields.Integer(readonly=True)
     raw_attachment_id = fields.Many2one("ir.attachment", readonly=True, ondelete="set null")
     raw_size = fields.Integer(readonly=True, help="Original RFC822 payload size in bytes, recorded before Odoo business processing.")
     raw_retention_policy = fields.Selection([
@@ -232,7 +232,7 @@ class MailFetchFailure(models.Model):
             if rec.status not in ("failed", "uncertain"):
                 raise UserError(_("Only failed or uncertain rows can be manually skipped."))
         for rec in self:
-            rec.write({"status": "skipped", "note": (rec.note or "") + "\n" + _("Manually skipped.")})
+            rec.write({"status": "skipped", "note": (rec.note or "") + "\nManually skipped."})
 
     @api.model
     def _fetch_cron_uid(self):
