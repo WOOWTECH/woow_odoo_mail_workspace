@@ -120,7 +120,7 @@ class Outbox(models.Model):
             raise ValidationError(_('The encoded message must not exceed 20 MiB.'))
         self._set({'wire_data': base64.b64encode(raw), 'envelope_recipients': '\n'.join(addresses),
                    'message_identifier': msg['Message-ID'], 'state': 'queued', 'queued_at': fields.Datetime.now(),
-                   'status_note': 'Waiting for the personal mail scheduler.', 'archive_status': 'pending'})
+                   'status_note': self.account_id._owner_env()._('Waiting for the personal mail scheduler.'), 'archive_status': 'pending'})
         return {'type': 'ir.actions.client', 'tag': 'reload'}
 
     def _deliver(self):
@@ -128,6 +128,7 @@ class Outbox(models.Model):
         self.ensure_one()
         assert self.state == 'sending'
         account = self.account_id
+        env = account._owner_env()
         client = None
         phase = 'connect'
         try:
@@ -149,12 +150,12 @@ class Outbox(models.Model):
             refused = client.sendmail(account.login, recipients, base64.b64decode(self.sudo().wire_data))
             self._set({'state': 'partial' if refused else 'accepted', 'accepted_count': len(recipients) - len(refused),
                        'refused_count': len(refused), 'finished_at': fields.Datetime.now(),
-                       'status_note': 'SMTP accepted all or some recipients. This does not prove inbox placement or reading.'})
+                       'status_note': env._('SMTP accepted all or some recipients. This does not prove inbox placement or reading.')})
         except (smtplib.SMTPRecipientsRefused, smtplib.SMTPSenderRefused, smtplib.SMTPDataError):
-            self._set({'state': 'failed', 'finished_at': fields.Datetime.now(), 'status_note': 'SMTP explicitly refused delivery. No automatic retry.'})
+            self._set({'state': 'failed', 'finished_at': fields.Datetime.now(), 'status_note': env._('SMTP explicitly refused delivery. No automatic retry.')})
         except Exception:
             self._set({'state': 'uncertain' if phase == 'data' else 'failed', 'finished_at': fields.Datetime.now(),
-                       'status_note': 'Delivery could not be confirmed. Check the server before sending again.' if phase == 'data' else 'Connection, TLS or login failed. No automatic retry.'})
+                       'status_note': env._('Delivery could not be confirmed. Check the server before sending again.') if phase == 'data' else env._('Connection, TLS or login failed. No automatic retry.')})
         finally:
             if client:
                 try:
@@ -184,7 +185,8 @@ class Outbox(models.Model):
     def _cron_send(self):
         # Orphaned sends are never picked for resend, even after worker crashes.
         stale = self.sudo().search([('state', '=', 'sending'), ('attempted_at', '<', fields.Datetime.subtract(fields.Datetime.now(), minutes=10))])
-        stale._set({'state': 'uncertain', 'status_note': 'Worker interrupted; inspect server evidence before any resend.'})
+        for job in stale:
+            job._set({'state': 'uncertain', 'status_note': job.account_id._owner_env()._('Worker interrupted; inspect server evidence before any resend.')})
         self.env.cr.commit()
         for unused in range(10):
             with self.env.registry.cursor() as cr:
@@ -196,7 +198,7 @@ class Outbox(models.Model):
                 if not row:
                     break
                 job = env[self._name].browse(row[0])
-                job._set({'state': 'sending', 'attempted_at': fields.Datetime.now(), 'status_note': 'SMTP attempt started.'})
+                job._set({'state': 'sending', 'attempted_at': fields.Datetime.now(), 'status_note': job.account_id._owner_env()._('SMTP attempt started.')})
                 cr.commit()  # Durable ambiguity marker before external side effect.
                 job._deliver()
                 cr.commit()  # Preserve delivery verdict even if APPEND crashes.

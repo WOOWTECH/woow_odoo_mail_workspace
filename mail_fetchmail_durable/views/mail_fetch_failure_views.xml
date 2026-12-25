@@ -73,5 +73,5 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_mail_fetch_failure" name="Incoming Mail Failures" action="action_mail_fetch_failure" groups="base.group_system" sequence="80"/>
+    <menuitem id="menu_mail_fetch_failure" name="Incoming Mail Failures" action="action_mail_fetch_failure" web_icon="mail_fetchmail_durable,static/description/icon.png" groups="base.group_system" sequence="80"/>
 </odoo>
