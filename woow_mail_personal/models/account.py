@@ -32,12 +32,12 @@ class Provider(models.Model):
     _name = 'woow.personal.provider'
     _description = 'Approved personal mail server'
     name = fields.Char(required=True)
-    imap_host = fields.Char(required=True, string='IMAP host')
-    imap_port = fields.Integer(string='IMAP port', default=993, required=True)
-    smtp_host = fields.Char(required=True, string='SMTP host')
-    smtp_port = fields.Integer(string='SMTP port', default=587, required=True)
+    imap_host = fields.Char(required=True)
+    imap_port = fields.Integer(default=993, required=True)
+    smtp_host = fields.Char(required=True)
+    smtp_port = fields.Integer(default=587, required=True)
     smtp_saves_sent = fields.Boolean(string='SMTP provider automatically saves sent mail', default=False)
-    smtp_tls = fields.Selection([('starttls', 'STARTTLS'), ('ssl', 'TLS')], string='SMTP encryption', default='starttls', required=True)
+    smtp_tls = fields.Selection([('starttls', 'STARTTLS'), ('ssl', 'TLS')], default='starttls', required=True)
 
     @api.constrains('imap_host', 'smtp_host', 'imap_port', 'smtp_port', 'smtp_tls')
     def _validate_endpoint(self):
@@ -73,7 +73,7 @@ class Account(models.Model):
     login = fields.Char(required=True, string='Mailbox email')
     enabled = fields.Boolean(default=False, string='Enable synchronization')
     last_sync = fields.Datetime(readonly=True)
-    sync_status = fields.Char(readonly=True, default=lambda s: s.env._('Not synchronized'))
+    sync_status = fields.Char(readonly=True, default='Not synchronized')
     folder_cursor = fields.Integer(readonly=True)
     folder_ids = fields.One2many('woow.personal.remote.folder', 'account_id', readonly=True)
     sent_folder_id = fields.Many2one('woow.personal.remote.folder', string='Sent folder', domain="[('account_id', '=', id), ('present', '=', True)]")
@@ -116,23 +116,6 @@ class Account(models.Model):
         self.check_access('read')
         if any(r.user_id != self.env.user or r.company_id not in self.env.companies for r in self):
             raise AccessError(_('This is not your mailbox.'))
-
-    def _owner_env(self):
-        """Environment for texts stored for, or shown to, the mailbox owner.
-
-        The single language rule of this module. Synchronization and sending run
-        from cron without a logged-in user, so the language is the owner's, else
-        the company's, else the only active language that is not English. English
-        is the last resort, never a silent default on a Chinese-only site.
-        """
-        self.ensure_one()
-        installed = [code for code, unused in self.env['res.lang'].get_installed()]
-        owner = self.sudo()
-        for code in (owner.user_id.lang, owner.company_id.partner_id.lang):
-            if code in installed:
-                return self.with_context(lang=code).env
-        others = [code for code in installed if code != 'en_US']
-        return self.with_context(lang=others[0] if len(others) == 1 else 'en_US').env
 
     def _check_login(self):
         for account in self:
@@ -195,7 +178,7 @@ class Account(models.Model):
                     self._sync(client)
         except Exception:
             # Deliberately do not log IMAP/SMTP exceptions: may contain credentials.
-            super(Account, self).write({'last_sync': fields.Datetime.now(), 'sync_status': self._owner_env()._('Synchronization failed; check credentials, TLS, server limits and connectivity.')})
+            super(Account, self).write({'last_sync': fields.Datetime.now(), 'sync_status': 'Synchronization failed; check credentials, TLS, server limits and connectivity.'})
         return {'type': 'ir.actions.client', 'tag': 'reload'}
 
     def _sync(self, client):
@@ -223,13 +206,12 @@ class Account(models.Model):
         selected = inbox + others
         pauses = {folder._sync(client) for folder in selected}
         sent = all_folders.filtered(lambda f: f.role == 'sent')[:1]
-        env = self._owner_env()
-        vals = {'last_sync': fields.Datetime.now(), 'sync_status': env._('Synchronized batch; remaining mail continues on subsequent runs.'),
+        vals = {'last_sync': fields.Datetime.now(), 'sync_status': 'Synchronized batch; remaining mail continues on subsequent runs.',
                 'folder_cursor': start + len(others)}
         if 'storage' in pauses:
-            vals['sync_status'] = env._('Downloads paused: attachment storage reserve below 1 GiB. Existing mail flags still synchronize; free capacity to resume.')
+            vals['sync_status'] = 'Downloads paused: attachment storage reserve below 1 GiB. Existing mail flags still synchronize; free capacity to resume.'
         elif 'budget' in pauses:
-            vals['sync_status'] = env._('Downloads paused: rolling 24-hour budget of 1 GiB reached. Existing mail flags still synchronize; downloads resume automatically as reservations expire.')
+            vals['sync_status'] = 'Downloads paused: rolling 24-hour budget of 1 GiB reached. Existing mail flags still synchronize; downloads resume automatically as reservations expire.'
         if not self.sent_folder_id and sent:
             vals['sent_folder_id'] = sent.id
         super(Account, self).write(vals)
@@ -259,8 +241,8 @@ class Credentials(models.TransientModel):
     _description = 'Set mailbox credentials'
     account_id = fields.Many2one('woow.personal.account', required=True, readonly=True)
     # Non-stored input fields: plaintext never enters the transient table/WAL.
-    imap_password = fields.Char(string='IMAP password', compute='_empty_passwords', readonly=False, required=True)
-    smtp_password = fields.Char(string='SMTP password', compute='_empty_passwords', readonly=False, required=True)
+    imap_password = fields.Char(compute='_empty_passwords', readonly=False, required=True)
+    smtp_password = fields.Char(compute='_empty_passwords', readonly=False, required=True)
     sealed_input = fields.Text(groups='base.group_no_one')
 
     def _empty_passwords(self):

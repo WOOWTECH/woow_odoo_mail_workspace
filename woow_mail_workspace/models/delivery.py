@@ -7,20 +7,6 @@ Never return raw SMTP errors, recipient addresses, or credentials here.
 from collections import Counter
 
 from odoo import api, models
-from odoo.tools.translate import LazyTranslate
-
-_lt = LazyTranslate(__name__)
-
-UNKNOWN_LABEL = _lt("Status unknown")
-STATUS_LABELS = {
-    "ready": _lt("Waiting to be sent"),
-    "process": _lt("Sending"),
-    "pending": _lt("Waiting to be sent"),
-    "sent": _lt("Handed to the mail server"),
-    "exception": _lt("Delivery failed"),
-    "bounce": _lt("Bounced"),
-    "canceled": _lt("Canceled"),
-}
 
 
 class WorkspaceDelivery(models.AbstractModel):
@@ -44,17 +30,19 @@ class WorkspaceDelivery(models.AbstractModel):
                       self.env["mail.mail"].sudo().search([("mail_message_id", "=", message.id)])]
         counts = Counter(states)
         if not states:
-            code, label = "unknown", UNKNOWN_LABEL
+            code, label = "unknown", "狀態無法確認"
         elif len(counts) > 1:
-            code, label = "mixed", _lt("Mixed statuses")
+            code, label = "mixed", "部分狀態不同"
             if counts["exception"] or counts["bounce"]:
-                label = _lt("Some deliveries failed")
+                label = "部分寄送異常"
         else:
             code = states[0]
-            label = STATUS_LABELS.get(code, UNKNOWN_LABEL)
-        return {"code": code, "label": self.env._(label), "counts": dict(counts),
+            label = {"ready": "等待寄送", "process": "寄送中", "pending": "等待寄送",
+                     "sent": "已交給寄信伺服器", "exception": "寄送失敗",
+                     "bounce": "已退信", "canceled": "已取消"}.get(code, "狀態無法確認")
+        return {"code": code, "label": label, "counts": dict(counts),
                 "scope": "all" if owner or admin else "self",
-                "hint": self.env._("Based on Odoo's sending records; this does not mean the message reached the inbox or was read.")}
+                "hint": "依 Odoo 寄件紀錄；不代表已進入收件匣或已閱讀。"}
 
     @api.model
     def _summary(self, message, state=None):

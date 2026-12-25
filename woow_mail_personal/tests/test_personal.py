@@ -84,10 +84,8 @@ class TestPersonal(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        # Assertions read the English source; English may be inactive on a zh_TW database.
-        cls.env['res.lang']._activate_lang('en_US')
         ctx = cls.env(context={**cls.env.context, 'no_reset_password': True})
-        cls.alice = new_test_user(ctx, login='personal-alice', groups='base.group_user', lang='en_US', email='alice@example.invalid')
+        cls.alice = new_test_user(ctx, login='personal-alice', groups='base.group_user', email='alice@example.invalid')
         cls.bob = new_test_user(ctx, login='personal-bob', groups='base.group_user', email='bob@example.invalid')
         cls.admin = new_test_user(ctx, login='personal-admin', groups='base.group_system')
         cls.provider = cls.env['woow.personal.provider'].create({'name': 'Synthetic', 'imap_host': 'imap.example.invalid', 'smtp_host': 'smtp.example.invalid'})
@@ -205,26 +203,6 @@ class TestPersonal(TransactionCase):
         self.assertFalse(self.imap.read)
         self.assertFalse(any(c[0] == 'STORE' for c in self.imap.calls))
         self.assertTrue(all(c[2] for c in self.imap.calls if c[0] == 'select'))
-
-    def test_stored_status_uses_owner_language_without_user_context(self):
-        self.env['res.lang']._activate_lang('zh_TW')
-        self.alice.lang = 'zh_TW'
-        self.assertNotIn('lang', self.account.env.context)
-        with self.connection():
-            self.account.action_sync()
-        self.assertEqual(self.account.sync_status, '已同步一批郵件；其餘郵件會在後續執行時繼續同步。')
-        sent = self.draft()
-        sent.action_queue()
-        self.assertEqual(sent.status_note, '等待個人郵件排程寄送。')
-        job = self.send()[0]
-        self.assertEqual(job.status_note, 'SMTP 已接受全部或部分收件者。這不代表郵件已進入收件匣或已閱讀。')
-        # Without an owner or company language, a single non-English language wins.
-        self.alice.lang = False
-        self.account.sudo().company_id.partner_id.lang = False
-        self.env['res.lang'].search([('code', 'not in', ('en_US', 'zh_TW'))]).active = False
-        self.assertEqual(self.account._owner_env().lang, 'zh_TW')
-        self.alice.lang = 'en_US'
-        self.assertEqual(self.account._owner_env().lang, 'en_US')
 
     def test_recent_mail_does_not_wait_for_history_and_history_completes(self):
         self.imap.mail = {uid: RAW for uid in range(1, 122)}

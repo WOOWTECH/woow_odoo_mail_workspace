@@ -15,8 +15,6 @@ class TestMailFetchFailureLedger(TransactionCase):
 
     def setUp(self):
         super().setUp()
-        # The assertions below read the English source, whatever the database language.
-        self.env = self.env(context={**self.env.context, "lang": "en_US"})
         self.model = self.env["mail.fetch.failure"]
         self.server = self.env["fetchmail.server"].create({
             "name": "Unit incoming",
@@ -56,14 +54,6 @@ class TestMailFetchFailureLedger(TransactionCase):
         first, _ = self.model._begin_processing(self.server, "imap", self.payload, remote_uid="same", uid_validity="100")
         second, _ = self.model._begin_processing(other, "imap", self.payload, remote_uid="same", uid_validity="100")
         self.assertNotEqual(first.id, second.id)
-
-    def test_zh_tw_terms_are_loaded(self):
-        self.env["res.lang"]._activate_lang("zh_TW")
-        rec, _should_process = self.model._begin_processing(self.server, "imap", self.payload, remote_uid="44", uid_validity="100")
-        rec._mark_failed(RuntimeError("boom"))
-        rec.with_context(lang="zh_TW").action_mark_skipped()
-        self.assertEqual(rec.note, "\n已手動略過。")
-        self.assertEqual(rec.status, "skipped")
 
     def test_uidvalidity_reset_allows_reused_uid(self):
         first, should_process = self.model._begin_processing(self.server, "imap", self.payload, remote_uid="77", uid_validity="100")
