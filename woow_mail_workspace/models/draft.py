@@ -53,7 +53,7 @@ class MailDraft(models.Model):
     body = fields.Html(sanitize_style=True, default="<p><br></p>")
     attachment_ids = fields.Many2many("ir.attachment", string="Attachments")
     source_message_id = fields.Many2one("mail.message", readonly=True, ondelete="set null")
-    source_scope = fields.Selection([(s, s) for s in ("personal", "accessible", "database")], default="personal", required=True, readonly=True)
+    source_scope = fields.Selection([("personal", "My mail"), ("accessible", "Accessible mail"), ("database", "Database mail")], default="personal", required=True, readonly=True)
     mode = fields.Selection([("new", "New"), ("reply", "Reply"), ("forward", "Forward")], default="new", required=True, readonly=True)
     state = fields.Selection([("draft", "Draft"), ("queued", "Queued")], default="draft", readonly=True, required=True)
     conversation_id = fields.Many2one("woow.mail.conversation", readonly=True, ondelete="restrict")

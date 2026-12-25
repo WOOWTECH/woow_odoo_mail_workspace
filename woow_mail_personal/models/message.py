@@ -54,6 +54,7 @@ class RemoteFolder(models.Model):
         flag_ids = (ordered[start:] + ordered[:start])[:200]
         meta = protocol.metadata(client, set(new) | set(flag_ids))
         paused = None
+        owner_env = self.account_id._owner_env()
         for uid in new:
             if uid not in meta:
                 break
@@ -63,7 +64,7 @@ class RemoteFolder(models.Model):
                       'uidvalidity': validity, 'is_read': b'\\seen' in flags, 'present': True,
                       'size': size}
             if size > protocol.LIMIT:
-                values.update(subject='Message exceeds 20 MiB; open in your mail provider', body='', body_text='', downloaded=False)
+                values.update(subject=owner_env._('Message exceeds 20 MiB; open in your mail provider'), body='', body_text='', downloaded=False)
                 raw = None
             else:
                 # Preserve a reserve on the actual attachment filesystem.
@@ -76,7 +77,7 @@ class RemoteFolder(models.Model):
                 raw = protocol.raw_message(client, uid, expected_size=size)
                 if raw is None:
                     break
-                values.update(Message._decode(raw))
+                values.update(Message.with_context(lang=owner_env.lang)._decode(raw))
             if not row:
                 row = Message.create(values)
                 if raw:
@@ -145,7 +146,7 @@ class PersonalMessage(models.Model):
         except (TypeError, ValueError, OverflowError):
             pass
         content = str(html_sanitize(content, sanitize_style=True))
-        return {'subject': str(mail.get('Subject', '(No subject)'))[:1000],
+        return {'subject': str(mail.get('Subject', self.env._('(No subject)')))[:1000],
                 'sender': str(mail.get('From', ''))[:2000], 'recipients': str(mail.get('To', ''))[:4000],
                 'reply_to': str(mail.get('Reply-To', mail.get('From', '')))[:2000],
                 'message_identifier': str(mail.get('Message-ID', ''))[:1000], 'date': date,

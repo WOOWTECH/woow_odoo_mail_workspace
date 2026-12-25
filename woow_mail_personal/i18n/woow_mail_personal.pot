@@ -1,0 +1,1149 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* woow_mail_personal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20250807\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 08:14+0000\n"
+"PO-Revision-Date: 2026-12-25 08:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/message.py:0
+msgid "(No subject)"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__accepted_count
+msgid "Accepted Count"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__state__accepted
+msgid "Accepted by SMTP"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.outbox_form
+msgid ""
+"Accepted by SMTP does not mean the message reached the inbox or was read. "
+"Uncertain, partially refused and failed messages are never resent "
+"automatically; check the server records first."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_credentials__account_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_folder_wizard__account_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__account_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_move__account_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__account_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__account_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_secret__account_id
+msgid "Account"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_download_budget__account_ref
+msgid "Account Ref"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Already submitted; no duplicate send was created."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model,name:woow_mail_personal.model_woow_personal_provider
+msgid "Approved personal mail server"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__archive_status
+msgid "Archive Status"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__attachment_ids
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__attachment_ids
+msgid "Attachment"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_form
+msgid "Attachments"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__attempted_at
+msgid "Attempted At"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_download_budget__baseline
+msgid "Baseline"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__body
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__body
+msgid "Body"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__body_text
+msgid "Body Text"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Both credentials are required."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_search
+msgid "By folder"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.credentials_form
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.folder_wizard_form
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.move_form
+msgid "Cancel"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_secret__ciphertext
+msgid "Ciphertext"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__company_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__company_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__company_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__company_id
+msgid "Company"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Connection, TLS or login failed. No automatic retry."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.folder_wizard_form
+msgid "Create"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Create only your own mailbox."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model,name:woow_mail_personal.model_woow_personal_folder_wizard
+msgid "Create remote folder"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__create_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_credentials__create_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_download_budget__create_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_folder_wizard__create_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__create_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_move__create_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__create_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__create_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__create_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_secret__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__create_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_credentials__create_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_download_budget__create_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_folder_wizard__create_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__create_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_move__create_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__create_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__create_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__create_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_secret__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Credential input metadata is protected."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__date
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_list
+msgid "Date"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid ""
+"Delivery could not be confirmed. Check the server before sending again."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Delivery evidence cannot be deleted."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Delivery metadata is protected."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Disable the account to preserve messages and send evidence."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__display_name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_credentials__display_name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_download_budget__display_name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_folder_wizard__display_name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__display_name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_move__display_name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__display_name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__display_name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__display_name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_secret__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__downloaded
+msgid "Downloaded"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid ""
+"Downloads paused: attachment storage reserve below 1 GiB. Existing mail "
+"flags still synchronize; free capacity to resume."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid ""
+"Downloads paused: rolling 24-hour budget of 1 GiB reached. Existing mail "
+"flags still synchronize; downloads resume automatically as reservations "
+"expire."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__enabled
+msgid "Enable synchronization"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Enable this mailbox before sending."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model,name:woow_mail_personal.model_woow_personal_secret
+msgid "Encrypted personal mail credentials (no direct access)"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Enter a DNS host name, without a URL or path."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Enter between 1 and 50 valid email addresses."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__envelope_recipients
+msgid "Envelope Recipients"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-javascript
+#: code:addons/woow_mail_personal/static/src/personal.xml:0
+msgid "External personal mailboxes"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__state__failed
+msgid "Failed"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__finished_at
+msgid "Finished At"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__flags_cursor
+msgid "Flags Cursor"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__folder_ids
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__folder_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_move__folder_id
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_list
+msgid "Folder"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__folder_cursor
+msgid "Folder Cursor"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.constraint,message:woow_mail_personal.constraint_woow_personal_remote_folder_account_folder_unique
+msgid "Folder already indexed."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid ""
+"Folder creation result could not be confirmed. Synchronize before trying "
+"again."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_form
+msgid "Forward"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_credentials__id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_download_budget__id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_folder_wizard__id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_move__id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_secret__id
+msgid "ID"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "IMAP connection verified"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__imap_host
+msgid "IMAP host"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_credentials__imap_password
+msgid "IMAP password"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.credentials_form
+msgid "IMAP password / app password"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__imap_port
+msgid "IMAP port"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid ""
+"IMAP test failed. Check credentials, TLS trust and connectivity. No mail was"
+" fetched or sent."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_search
+msgid "Inbox"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Invalid recipient header."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__is_read
+msgid "Is Read"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__last_sync
+msgid "Last Sync"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__last_uid
+msgid "Last Uid"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__write_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_credentials__write_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_download_budget__write_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_folder_wizard__write_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__write_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_move__write_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__write_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__write_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__write_uid
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_secret__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__write_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_credentials__write_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_download_budget__write_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_folder_wizard__write_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__write_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_move__write_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__write_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__write_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__write_date
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_secret__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-javascript
+#: code:addons/woow_mail_personal/static/src/personal.xml:0
+msgid "Mail content"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.account_list
+msgid "Mailbox"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Mailbox credentials cannot be decrypted. Contact the operator."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__login
+msgid "Mailbox email"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Mailbox identity and synchronization fields cannot be changed."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__archive_status__provider
+msgid "Managed by provider"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_form
+msgid "Mark as read"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_form
+msgid "Mark as unread"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_move__message_id
+msgid "Message"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__message_identifier
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__message_identifier
+msgid "Message Identifier"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/message.py:0
+msgid "Message exceeds 20 MiB; open in your mail provider"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Message headers or attachments are invalid."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.move_form
+msgid "Move"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model,name:woow_mail_personal.model_woow_personal_move
+msgid "Move personal email"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/message.py:0
+msgid ""
+"Move result is unconfirmed or UID MOVE is unsupported. Synchronize before "
+"retrying."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_form
+msgid "Move to folder"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-javascript
+#: code:addons/woow_mail_personal/static/src/personal.xml:0
+#: model:ir.actions.act_window,name:woow_mail_personal.account_action
+#: model:ir.ui.menu,name:woow_mail_personal.account_menu
+msgid "My Mailbox Connections"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model,name:woow_mail_personal.model_woow_personal_account
+msgid "My external mailbox"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_folder_wizard__name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__name
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__name
+msgid "Name"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.account_form
+msgid "New remote folder"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Not synchronized"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.constraint,message:woow_mail_personal.constraint_woow_personal_secret_account_unique
+msgid "One credential per account."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Only an unsent draft can be edited."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Only files uploaded to this draft can be attached."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__state__partial
+msgid "Partially refused"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__archive_status__pending
+msgid "Pending"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-javascript
+#: code:addons/woow_mail_personal/static/src/personal.xml:0
+#: model:ir.actions.act_window,name:woow_mail_personal.outbox_action
+#: model:ir.ui.menu,name:woow_mail_personal.outbox_menu
+msgid "Personal Drafts and Delivery Status"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model,name:woow_mail_personal.model_woow_personal_remote_folder
+msgid "Personal IMAP folder"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.actions.act_window,name:woow_mail_personal.provider_action
+#: model:ir.ui.menu,name:woow_mail_personal.provider_menu
+msgid "Personal Mail Servers"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-javascript
+#: code:addons/woow_mail_personal/static/src/personal.xml:0
+#: model:ir.actions.act_window,name:woow_mail_personal.message_action
+#: model:ir.ui.menu,name:woow_mail_personal.personal_menu
+msgid "Personal Mailbox"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model,name:woow_mail_personal.model_woow_personal_outbox
+msgid "Personal draft and delivery record"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Personal mail encryption key is not configured by the operator."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Personal mail encryption key is unavailable or has unsafe permissions."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.actions.server,name:woow_mail_personal.send_cron_ir_actions_server
+msgid "Personal mail: send queued mail once"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.actions.server,name:woow_mail_personal.sync_cron_ir_actions_server
+msgid "Personal mail: synchronize enabled accounts"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.provider_form
+msgid ""
+"Personal mailbox servers approved by the administrator. Only encrypted "
+"connections are available; once accounts exist, a server cannot be "
+"redirected to another host."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid ""
+"Platform ingest, bridge and submit accounts cannot be personal mailboxes."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__present
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__present
+msgid "Present"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model,name:woow_mail_personal.model_woow_personal_message
+msgid "Private mailbox message"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model,name:woow_mail_personal.model_woow_personal_download_budget
+msgid "Private rolling download reservations"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__provider_id
+msgid "Provider"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__queued_at
+msgid "Queued At"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_list
+msgid "Read"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/message.py:0
+msgid "Read state could not be confirmed. Synchronize before retrying."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__recipients
+msgid "Recipients"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__refused_count
+msgid "Refused Count"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.folder_wizard_form
+msgid "Remote folder name"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_form
+msgid "Reply"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__reply_identifier
+msgid "Reply Identifier"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__reply_to
+msgid "Reply To"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_download_budget__reserved_at
+msgid "Reserved At"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_download_budget__reserved_bytes
+msgid "Reserved Bytes"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__role
+msgid "Role"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid ""
+"SMTP accepted all or some recipients. This does not prove inbox placement or"
+" reading."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "SMTP attempt started."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__smtp_tls
+msgid "SMTP encryption"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "SMTP explicitly refused delivery. No automatic retry."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__smtp_host
+msgid "SMTP host"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_credentials__smtp_password
+msgid "SMTP password"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.credentials_form
+msgid "SMTP password / app password"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__smtp_port
+msgid "SMTP port"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_provider__smtp_saves_sent
+msgid "SMTP provider automatically saves sent mail"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_provider__smtp_tls__starttls
+msgid "STARTTLS"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.credentials_form
+msgid "Save"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Save credentials and test the connection before enabling."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Save the mailbox credentials first."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__archive_status__saved
+msgid "Saved to Sent"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_credentials__sealed_input
+msgid "Sealed Input"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Select a folder in this mailbox."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/message.py:0
+msgid "Select another folder in the same mailbox."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Select your mailbox before setting credentials."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.outbox_form
+msgid "Send"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__sender
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_form
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_list
+msgid "Sender"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__state__sending
+msgid "Sending"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_search
+msgid "Sent"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__sent_folder_id
+msgid "Sent folder"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model,name:woow_mail_personal.model_woow_personal_credentials
+msgid "Set mailbox credentials"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.account_form
+msgid "Set passwords"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__size
+msgid "Size"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__state
+msgid "State"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__status_note
+msgid "Status Note"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_search
+msgid "Still on server"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__subject
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__subject
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_list
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.outbox_form
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.outbox_list
+msgid "Subject"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__sync_status
+msgid "Sync Status"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid ""
+"Synchronization failed; check credentials, TLS, server limits and "
+"connectivity."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Synchronization fields are protected."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.account_form
+msgid "Synchronize now"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Synchronized batch; remaining mail continues on subsequent runs."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.account_form
+msgid ""
+"Synchronizes only your own separate mailbox; the business ingest, bridge and"
+" submit accounts cannot be used. The first synchronization runs in batches, "
+"handling recent and older mail side by side; search covers synchronized mail"
+" only. This package allows each mailbox to download 1 GiB per rolling 24 "
+"hours and resumes automatically when quota is available again. Downloads "
+"pause when attachment storage falls below the 1 GiB safety reserve; the "
+"reason is shown in the synchronization status. Other mail programs still "
+"share the provider's quota. The password encryption key is supplied by the "
+"deployment administrator."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_provider__smtp_tls__ssl
+msgid "TLS"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.account_form
+msgid "Test IMAP connection"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "The encoded message must not exceed 20 MiB."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.move_form
+msgid ""
+"The remote message is moved as well; the server must support UID MOVE. To "
+"move it to the trash, select the matching folder. Mail is never permanently "
+"deleted."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/message.py:0
+msgid ""
+"This copy is no longer present in the remote folder. Synchronize again."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "This is not your mailbox."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "This mailbox is already consumed by business fetchmail."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.constraint,message:woow_mail_personal.constraint_woow_personal_account_server_login_unique
+msgid "This mailbox is already registered."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "This mailbox is disabled."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.constraint,message:woow_mail_personal.constraint_woow_personal_message_remote_uid_unique
+msgid "This message is already indexed."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_form
+msgid "This message is larger than 20 MiB. Open it in the original mailbox."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_form
+msgid ""
+"This message is no longer in its original remote folder; the local copy is "
+"kept for reference."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid ""
+"This server has accounts. Create a new approved server instead of "
+"redirecting stored credentials."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.outbox_form
+msgid ""
+"This will be sent through the SMTP server of this personal mailbox. Send it?"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__recipient_text
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_form
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.outbox_form
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.outbox_list
+msgid "To"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_search
+msgid "Trash"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__uid
+msgid "Uid"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__uidvalidity
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__uidvalidity
+msgid "Uidvalidity"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__state__uncertain
+msgid "Uncertain; do not resend"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__archive_status__unconfirmed
+msgid "Unconfirmed; check Sent folder"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model_terms:ir.ui.view,arch_db:woow_mail_personal.message_search
+msgid "Unread"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Use IMAP TLS 993 and SMTP STARTTLS 587 or TLS 465."
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/account.py:0
+msgid "Use a full mailbox email address."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_account__user_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_message__user_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__user_id
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__user_id
+msgid "User"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Waiting for the personal mail scheduler."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields.selection,name:woow_mail_personal.selection__woow_personal_outbox__state__queued
+msgid "Waiting to send"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_outbox__wire_data
+msgid "Wire Data"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.model.fields,field_description:woow_mail_personal.field_woow_personal_remote_folder__wire_name
+msgid "Wire Name"
+msgstr ""
+
+#. module: woow_mail_personal
+#. odoo-python
+#: code:addons/woow_mail_personal/models/outbox.py:0
+msgid "Worker interrupted; inspect server evidence before any resend."
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.module.module,shortdesc:base.module_woow_mail_personal
+msgid "WooW Personal Mail"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.module.module,summary:base.module_woow_mail_personal
+msgid "Private IMAP/SMTP mailboxes inside the WooW mail application"
+msgstr ""
+
+#. module: woow_mail_personal
+#: model:ir.module.module,description:base.module_woow_mail_personal
+msgid ""
+"Adds each user's own external mailbox to the Mail app: IMAP synchronization,"
+" search, folders, attachments, drafts and sending through SMTP. Mailboxes "
+"are private to their owner and passwords are stored encrypted with a key "
+"supplied by the operator."
+msgstr ""

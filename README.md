@@ -22,7 +22,7 @@ Odoo 18 原生後台郵件工作區。將已存在 Odoo 中的業務郵件集中
 
 ## 安裝
 
-適用 Odoo **18**，模組版本 **18.0.1.1.0**，依賴 `mail`、`web`、`mail_fetchmail_durable`（本 repo 已包含）。
+適用 Odoo **18**，模組版本 **18.0.1.2.1**，依賴 `mail`、`web`、`mail_fetchmail_durable`（本 repo 已包含）。
 
 1. 將本 repo 放到主機，將 repo 根目錄加入 Odoo `addons_path`；或將 `woow_mail_workspace/` 與 `mail_fetchmail_durable/` 一起複製到既有 addons 目錄。
 2. 更新應用程式清單，安裝 **WooW Mail Workspace**。
@@ -30,6 +30,11 @@ Odoo 18 原生後台郵件工作區。將已存在 Odoo 中的業務郵件集中
 
 收信與寄信伺服器需由既有環境配置；本模組不代建 SMTP/IMAP 帳號或修改寄送排程。
 正式環境請先備份並驗證於隔離資料庫。卸載會刪除模組的個人狀態、草稿、資料夾與對話，不能當作無損回滾。
+
+## 介面語言
+
+原始碼為英文，繁體中文由各模組 `i18n/zh_TW.po` 提供，依使用者的 Odoo 語言顯示。
+個人信箱由排程寫入的同步／寄件狀態使用信箱本人的語言（見 `woow_mail_personal` 的 `_owner_env`）。
 
 ## 文件與測試
 
